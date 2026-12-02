@@ -112,7 +112,7 @@ The page covers BOM structure, change-control cycle times, cross-product change 
 
 ## Data quality
 
-`dbt/tests/` holds eight singular tests, one per seeded defect: `assert_no_cyclic_bom`, `assert_no_orphan_parts`, `assert_no_released_assembly_unreleased_child`, `assert_no_overlapping_revision_effectivity`, `assert_no_zero_or_negative_quantity`, `assert_no_uom_mismatch` and `assert_no_eco_closed_without_ecn` and `assert_no_change_dates_out_of_order`.
+`dbt/tests/` holds eight singular tests, one per seeded defect: `assert_no_cyclic_bom`, `assert_no_orphan_parts`, `assert_no_released_assembly_unreleased_child`, `assert_no_overlapping_revision_effectivity`, `assert_no_zero_or_negative_quantity`, `assert_no_uom_mismatch`, `assert_no_eco_closed_without_ecn`, and `assert_no_change_dates_out_of_order`.
 
 Each test returns zero rows on clean data and rows only when its own defect is present. `make verify-defects` proves that attribution end to end: it generates clean data, each defect alone and all eight together into temporary directories, and for each case runs a full `dbt build` plus a second build with the eight singular tests excluded. The first pass checks that clean has zero failures, each single defect fails exactly its own test, and `all` fails exactly eight. The second pass removes dbt's build gate and checks that all 188 built-in nodes still pass (20 model successes, 167 generic data-test passes and the 1 unit test), with no skipped models. The command accepts a dbt path, for example `make verify-defects DBT=.venv-dbt/bin/dbt`. See [`docs/defects.md`](docs/defects.md) for the defect-to-test table.
 
